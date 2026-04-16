@@ -1,0 +1,180 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --ink:#1a1a1a;--paper:#faf8f3;--accent:#2c2c2c;--muted:#888;--warm:#e8e0d0;--border:#d4cfc5;
+  }
+  body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;}
+  .site{max-width:960px;margin:0 auto;}
+
+  /* NAV */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;border-bottom:0.5px solid var(--border);position:sticky;top:0;background:var(--paper);z-index:10;}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:18px;letter-spacing:0.02em;}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--ink);}
+
+  /* HERO */
+  .hero{padding:80px 40px 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;}
+  .hero-text{}
+  .hero-eyebrow{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+  .hero-name{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,72px);line-height:1.05;margin-bottom:24px;}
+  .hero-name em{font-style:italic;color:var(--muted);}
+  .hero-desc{font-size:15px;line-height:1.75;color:#555;max-width:380px;}
+  .hero-aside{text-align:right;}
+  .hero-aside p{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);line-height:2.2;}
+  .divider{width:40px;height:1px;background:var(--border);margin:40px 0;}
+
+  /* SECTIONS */
+  section{padding:60px 40px;border-top:0.5px solid var(--border);}
+  .section-label{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:40px;}
+  .two-col{display:grid;grid-template-columns:1fr 2fr;gap:60px;align-items:start;}
+  .col-heading{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,38px);line-height:1.2;position:sticky;top:88px;}
+  .col-body p{font-size:15px;line-height:1.8;color:#444;margin-bottom:20px;}
+
+  /* ESSAY CTA */
+  .essay-cta{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:14px 24px;border:0.5px solid var(--ink);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);transition:background 0.2s,color 0.2s;cursor:pointer;}
+  .essay-cta:hover{background:var(--ink);color:var(--paper);}
+  .arrow{font-size:16px;transition:transform 0.2s;}
+  .essay-cta:hover .arrow{transform:translate(3px,-3px);}
+
+  /* ARTIFACTS */
+  .artifacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:0.5px solid var(--border);}
+  .artifact-card{background:var(--paper);padding:32px;transition:background 0.2s;}
+  .artifact-card:hover{background:var(--warm);}
+  .artifact-num{font-size:11px;letter-spacing:0.16em;color:var(--muted);margin-bottom:16px;}
+  .artifact-title{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:12px;line-height:1.3;}
+  .artifact-desc{font-size:14px;color:#555;line-height:1.7;margin-bottom:20px;}
+  .artifact-link{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px;border-bottom:0.5px solid var(--ink);padding-bottom:2px;}
+
+  /* REFLECTION */
+  .reflection-block{display:grid;grid-template-columns:1fr 2fr;gap:60px;align-items:center;}
+  .reflection-quote{font-family:'Playfair Display',serif;font-size:clamp(18px,2.5vw,28px);line-height:1.5;font-style:italic;color:#333;}
+  .reflection-quote::before{content:'\201C';font-size:60px;line-height:0;vertical-align:-0.3em;color:var(--border);margin-right:4px;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:2fr 1fr;gap:60px;}
+  .about-body{font-size:15px;line-height:1.85;color:#444;}
+  .about-details{}
+  .detail-item{border-top:0.5px solid var(--border);padding:16px 0;}
+  .detail-label{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .detail-value{font-size:14px;color:var(--ink);}
+
+  /* FOOTER */
+  footer{border-top:0.5px solid var(--border);padding:32px 40px;display:flex;justify-content:space-between;align-items:center;}
+  .footer-name{font-family:'Playfair Display',serif;font-size:15px;}
+  .footer-copy{font-size:11px;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;}
+
+  @media(max-width:640px){
+    .hero{grid-template-columns:1fr;gap:30px;}
+    .hero-aside{text-align:left;}
+    .two-col,.about-grid,.reflection-block{grid-template-columns:1fr;}
+    .col-heading{position:static;}
+    .artifacts-grid{grid-template-columns:1fr;}
+    nav{padding:20px 24px;}
+    section{padding:48px 24px;}
+    .hero{padding:48px 24px 40px;}
+    footer{padding:24px;flex-direction:column;gap:8px;text-align:center;}
+  }
+</style>
+
+<div class="site">
+  <nav>
+    <div class="nav-logo">Mikey Rivera</div>
+    <div class="nav-links">
+      <a href="#essay">Essay</a>
+      <a href="#artifacts">Artifacts</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <div class="hero" id="home">
+    <div class="hero-text">
+      <p class="hero-eyebrow">ePortfolio — Writing &amp; Research</p>
+      <h1 class="hero-name">Mikey<br><em>Rivera</em></h1>
+      <div class="divider"></div>
+      <p class="hero-desc">Exploring the cultural and environmental consequences of modern fashion through analytical writing and critical research.</p>
+    </div>
+    <div class="hero-aside">
+      <p>Writing</p>
+      <p>Fashion</p>
+      <p>Sustainability</p>
+      <p>Cultural Analysis</p>
+      <p>Entrepreneurship</p>
+    </div>
+  </div>
+
+  <section id="essay">
+    <p class="section-label">01 — Research Essay</p>
+    <div class="two-col">
+      <div>
+        <h2 class="col-heading">The Rise of Fast Fashion &amp; Its Environmental Impact</h2>
+      </div>
+      <div class="col-body">
+        <p>This research essay investigates how the fast fashion industry has reshaped both global culture and the natural environment. From overproduction and textile waste to the carbon footprint of supply chains, the essay examines the true cost behind disposable clothing.</p>
+        <p>Drawing on academic sources and cultural analysis, the work argues for a more conscious approach to fashion consumption — one that reconciles personal expression with environmental responsibility.</p>
+        <a class="essay-cta" href="ENC ESSAY DRAFT.docx" target="_blank">Read Full Essay <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="artifacts">
+    <p class="section-label">02 — Artifacts</p>
+    <div class="artifacts-grid">
+      <div class="artifact-card">
+        <p class="artifact-num">Artifact 01</p>
+        <h3 class="artifact-title">Paragraph Revision</h3>
+        <p class="artifact-desc">Demonstrates how I improved clarity, structure, and analytical depth through deliberate revision — tracing the evolution of an argument from draft to final form.</p>
+        <a class="artifact-link" href="Artifact 1.docx" target="_blank">View Artifact ↗</a>
+      </div>
+      <div class="artifact-card">
+        <p class="artifact-num">Artifact 02</p>
+        <h3 class="artifact-title">Shadow Topic Exploration</h3>
+        <p class="artifact-desc">Explores representation in fashion, connecting personal experience to broader cultural analysis and examining how identity shapes — and is shaped by — the clothes we wear.</p>
+        <a class="artifact-link" href="Artifact 2.docx" target="_blank">View Artifact ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="reflection">
+    <p class="section-label">03 — Reflection</p>
+    <div class="reflection-block">
+      <div class="reflection-quote">On learning to write with intention and depth.</div>
+      <div>
+        <p style="font-size:15px;line-height:1.8;color:#444;margin-bottom:24px;">This reflection traces my growth as a writer across the semester — from initial drafts to more confident, layered analysis. It explores how research, revision, and peer feedback shaped both my thinking and my voice.</p>
+        <a class="essay-cta" href="Reflection.docx" target="_blank">Read Full Reflection <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="section-label">04 — About</p>
+    <div class="about-grid">
+      <div class="about-body">
+        <p>I am a writer and creative thinker passionate about fashion, entrepreneurship, and the power of communication. My work sits at the intersection of culture, identity, and sustainability — examining how the choices we make as consumers connect to larger systems of production and impact.</p>
+        <p>I hope to build a career that combines creativity with meaningful change, particularly in making the fashion industry more inclusive, ethical, and environmentally responsible.</p>
+      </div>
+      <div class="about-details">
+        <div class="detail-item">
+          <p class="detail-label">Focus</p>
+          <p class="detail-value">Fashion &amp; Environment</p>
+        </div>
+        <div class="detail-item">
+          <p class="detail-label">Interests</p>
+          <p class="detail-value">Sustainability, Culture, Entrepreneurship</p>
+        </div>
+        <div class="detail-item">
+          <p class="detail-label">Course</p>
+          <p class="detail-value">Writing &amp; Research</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-name">Mikey Rivera</div>
+    <div class="footer-copy">ePortfolio &mdash; 2026</div>
+  </footer>
+</div>
